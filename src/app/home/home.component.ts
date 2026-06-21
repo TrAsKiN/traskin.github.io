@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { GithubService } from '../github.service';
 import { Profile } from '../profile';
@@ -9,7 +8,7 @@ import { RepositoryComponent } from './repository/repository.component';
 @Component({
   selector: 'tg-home',
   templateUrl: './home.component.html',
-  imports: [CommonModule, ProjectComponent, RepositoryComponent],
+  imports: [ProjectComponent, RepositoryComponent],
 })
 export class HomeComponent {
   private github = inject(GithubService);
