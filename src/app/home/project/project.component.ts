@@ -1,10 +1,11 @@
-import { Component, input } from '@angular/core';
-import { Project } from 'src/app/project';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
+import { Project } from '../../project';
 
 @Component({
   selector: 'tg-project',
   imports: [],
   templateUrl: './project.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './project.component.scss',
 })
 export class ProjectComponent {

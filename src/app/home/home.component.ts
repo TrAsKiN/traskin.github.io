@@ -1,4 +1,9 @@
-import { Component, computed, inject } from '@angular/core';
+import {
+  Component,
+  computed,
+  inject,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { GithubService } from '../github.service';
 import { Profile } from '../profile';
 import { Project } from '../project';
@@ -8,6 +13,7 @@ import { RepositoryComponent } from './repository/repository.component';
 @Component({
   selector: 'tg-home',
   templateUrl: './home.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [ProjectComponent, RepositoryComponent],
 })
 export class HomeComponent {
