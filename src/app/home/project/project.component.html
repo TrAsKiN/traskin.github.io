@@ -1,7 +1,11 @@
-<div class="row">
-  <a class="row__name" [href]="href() || null" target="_blank" rel="noreferrer">
-    {{ project().name }}
-  </a>
+<div class="row" [class.row--static]="!href()">
+  @if (href(); as link) {
+    <a class="row__name" [href]="link" target="_blank" rel="noreferrer">
+      {{ project().name }}
+    </a>
+  } @else {
+    <span class="row__name">{{ project().name }}</span>
+  }
   <p class="row__desc" [innerHTML]="project().description"></p>
   <span class="row__tags">
     @for (tech of project().technologies; track tech) {
@@ -19,5 +23,9 @@
     }
     <tg-status-pill [status]="status()" />
   </span>
-  <span class="row__go" aria-hidden="true">↗</span>
+  @if (href()) {
+    <span class="row__go" aria-hidden="true">↗</span>
+  } @else {
+    <span class="row__go"></span>
+  }
 </div>

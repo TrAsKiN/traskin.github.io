@@ -12,6 +12,10 @@
 .row:hover {
   background: var(--bg-card);
 }
+/* Linkless project: no hover affordance, no stretched hit area. */
+.row--static:hover {
+  background: transparent;
+}
 
 .row__name {
   font-family: var(--font-display);
@@ -24,14 +28,14 @@
   text-decoration: none;
   transition: color var(--dur-fast) var(--ease-out);
 }
-/* Stretch the name's hit area across the whole row. */
-.row__name::after {
+/* Stretch the name's hit area across the whole row (links only). */
+a.row__name::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 0;
 }
-.row:hover .row__name {
+.row:hover a.row__name {
   color: var(--accent);
 }
 

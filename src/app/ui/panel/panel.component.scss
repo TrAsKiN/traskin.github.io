@@ -55,6 +55,10 @@
 .panel__body {
   padding: 18px 16px;
   flex: 1;
+
+  ::ng-deep tg-project:last-of-type .row {
+    border-bottom: none;
+  }
 }
 .panel__body--bare {
   padding: 0;
