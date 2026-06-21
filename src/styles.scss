@@ -1,2 +1,350 @@
-@use "bootstrap/scss/bootstrap";
+/* =============================================================================
+   TrAsKiN — "Sarang Console" design system
+   Dark control-room theme adopted from the Lunar Industries brand.
+   Tokens + base layer + shared utility classes. Bootstrap Icons only.
+   ============================================================================= */
+
 @use "bootstrap-icons";
+
+/* ---- Tokens: colors -------------------------------------------------------- */
+:root {
+  /* Space — backgrounds */
+  --space-900: #0a0e13;
+  --space-800: #0f151c;
+  --space-700: #161d26;
+  --space-600: #1d2530;
+  --space-500: #2a3340;
+  --space-400: #3a4453;
+
+  /* Regolith — foregrounds */
+  --regolith-100: #f5f1e6;
+  --regolith-200: #e8e3d4;
+  --regolith-300: #c9c3b2;
+  --regolith-400: #8e8a7d;
+  --regolith-500: #5e5b52;
+
+  /* Caution — amber accent */
+  --caution-500: #e8a33d;
+  --caution-400: #f0b865;
+  --caution-600: #c98520;
+  --caution-glow: rgba(232, 163, 61, 0.18);
+
+  /* GERTY — cyan info */
+  --gerty-500: #6bb6c4;
+  --gerty-400: #8accd8;
+  --gerty-600: #4d96a5;
+  --gerty-glow: rgba(107, 182, 196, 0.16);
+
+  /* Helium-3 — green live/online */
+  --he3-500: #7ab87a;
+  --he3-400: #95c995;
+  --he3-600: #5a955a;
+
+  /* Critical — red */
+  --critical-500: #c14545;
+  --critical-400: #d66b6b;
+  --critical-600: #9c3434;
+
+  /* Semantic aliases */
+  --bg: var(--space-800);
+  --bg-elevated: var(--space-700);
+  --bg-card: var(--space-600);
+  --bg-inset: var(--space-900);
+
+  --fg: var(--regolith-100);
+  --fg-muted: var(--regolith-300);
+  --fg-faint: var(--regolith-400);
+  --fg-disabled: var(--regolith-500);
+
+  --border: var(--space-500);
+  --border-strong: var(--space-400);
+  --border-faint: rgba(245, 241, 230, 0.06);
+
+  --accent: var(--caution-500);
+  --accent-hover: var(--caution-400);
+  --accent-press: var(--caution-600);
+
+  --info: var(--gerty-500);
+  --success: var(--he3-500);
+  --warning: var(--caution-500);
+  --danger: var(--critical-500);
+
+  --link: var(--caution-400);
+  --link-hover: var(--caution-500);
+  --focus-ring: var(--caution-500);
+
+  /* ---- Typography ---- */
+  --font-display:
+    "Saira Condensed", "Oswald", "Barlow Condensed", system-ui, sans-serif;
+  --font-body: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono:
+    "JetBrains Mono", "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  --fs-xs: 11px;
+  --fs-sm: 13px;
+  --fs-base: 15px;
+  --fs-md: 17px;
+  --fs-lg: 20px;
+  --fs-xl: 24px;
+  --fs-2xl: 32px;
+  --fs-3xl: 44px;
+  --fs-4xl: 64px;
+
+  --lh-tight: 1.05;
+  --lh-snug: 1.2;
+  --lh-normal: 1.5;
+  --lh-loose: 1.7;
+
+  --tracking-tight: -0.01em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.05em;
+  --tracking-wider: 0.12em;
+  --tracking-widest: 0.22em;
+
+  /* ---- Spacing & layout ---- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-20: 80px;
+  --s-24: 96px;
+
+  --container-max: 1320px;
+  --container-pad: 28px;
+  --section-gap: 80px;
+
+  /* ---- Effects ---- */
+  --r-none: 0;
+  --r-sm: 2px;
+  --r-md: 4px;
+  --r-lg: 8px;
+  --r-pill: 999px;
+
+  --bw-hair: 1px;
+  --bw-thick: 2px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.55);
+  --shadow-inset:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04), inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+  --glow-accent: 0 0 0 1px var(--caution-500), 0 0 24px var(--caution-glow);
+  --glow-gerty: 0 0 0 1px var(--gerty-500), 0 0 24px var(--gerty-glow);
+
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 400ms;
+
+  --focus-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--focus-ring);
+}
+
+/* ---- Base layer ------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+  line-height: var(--lh-tight);
+  text-transform: uppercase;
+  color: var(--fg);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+a:hover {
+  color: var(--accent);
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background: var(--caution-500);
+  color: var(--space-900);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-shadow);
+}
+
+/* ---- Shared idle micro-motion --------------------------------------------- */
+@keyframes tk-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* ---- Type utilities (signage / developer voice) --------------------------- */
+.t-eyebrow,
+.t-stencil {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+.t-mono {
+  font-family: var(--font-mono);
+}
+.t-code {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  background: var(--bg-inset);
+  border: var(--bw-hair) solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 2px 6px;
+  color: var(--caution-400);
+}
+
+/* ---- Layout helpers -------------------------------------------------------- */
+.tk-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.tk-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 22px var(--container-pad) 56px;
+  width: 100%;
+}
+.tk-grow {
+  flex: 1;
+}
+
+/* ---- Console rule (eyebrow + hairline + readout) -------------------------- */
+.tk-rule {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.tk-rule__label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+  white-space: nowrap;
+}
+.tk-rule__line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.tk-rule__right {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--fg-faint);
+  white-space: nowrap;
+}
+
+/* ---- Bento grid ------------------------------------------------------------ */
+.tk-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 14px;
+}
+.tk-col-3 {
+  grid-column: span 3;
+}
+.tk-col-4 {
+  grid-column: span 4;
+}
+.tk-col-5 {
+  grid-column: span 5;
+}
+.tk-col-6 {
+  grid-column: span 6;
+}
+.tk-col-7 {
+  grid-column: span 7;
+}
+.tk-col-12 {
+  grid-column: span 12;
+}
+
+@media (max-width: 1024px) {
+  .tk-col-3,
+  .tk-col-4,
+  .tk-col-5,
+  .tk-col-7 {
+    grid-column: span 6;
+  }
+}
+@media (max-width: 680px) {
+  .tk-grid {
+    gap: 12px;
+  }
+  .tk-col-3,
+  .tk-col-4,
+  .tk-col-5,
+  .tk-col-6,
+  .tk-col-7 {
+    grid-column: span 12;
+  }
+}
+
+/* ---- Repo grid ------------------------------------------------------------- */
+.tk-repos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+.tk-repos--archived {
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}

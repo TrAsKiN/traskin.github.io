@@ -1,0 +1,7 @@
+:host {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c, var(--fg-faint));
+}

@@ -1,16 +1,7 @@
-<header>
-  <nav class="navbar">
-    <div class="container">
-      <span class="navbar-brand h1">
-        {{ profile.lastName }} {{ profile.firstName }}
-      </span>
-    </div>
-  </nav>
-</header>
-<router-outlet />
-<footer class="text-center mt-4 mb-3">
-  <small class="text-muted">
-    {{ profile.lastName }} "{{ profile.nickname }}"
-    {{ profile.firstName }} &middot; {{ profile.role }}
-  </small>
-</footer>
+<div class="tk-shell">
+  <tg-top-bar [nav]="nav" />
+  <main class="tk-container tk-grow">
+    <router-outlet />
+  </main>
+  <tg-footer-strip />
+</div>

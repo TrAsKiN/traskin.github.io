@@ -1,0 +1,8 @@
+<div class="bar"></div>
+<div class="legend">
+  @for (lang of languages(); track lang.name) {
+    <span class="legend__item">
+      <tg-lang-dot [color]="color(lang.name)" />{{ lang.name }} {{ lang.pct }}%
+    </span>
+  }
+</div>

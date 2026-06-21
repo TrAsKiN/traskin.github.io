@@ -1,0 +1,12 @@
+@for (link of links(); track link.icon) {
+  <a
+    class="icon-btn"
+    [class.icon-btn--sm]="size() === 'sm'"
+    [href]="link.url"
+    [attr.aria-label]="link.label"
+    target="_blank"
+    rel="noreferrer"
+  >
+    <i class="bi bi-{{ link.icon }}"></i>
+  </a>
+}

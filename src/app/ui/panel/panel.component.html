@@ -1,0 +1,19 @@
+<div class="panel">
+  @if (heading() || meta()) {
+    <div class="panel__head">
+      <span class="panel__dot" [class]="'panel__dot--' + dot()"></span>
+      @if (heading()) {
+        <h3 class="panel__title">{{ heading() }}</h3>
+      }
+      <span class="panel__meta">
+        @if (meta()) {
+          {{ meta() }}
+        }
+        <ng-content select="[meta]" />
+      </span>
+    </div>
+  }
+  <div class="panel__body" [class.panel__body--bare]="!padded()">
+    <ng-content />
+  </div>
+</div>

@@ -1,0 +1,45 @@
+:host {
+  display: block;
+  --tone: var(--caution-500);
+}
+:host(.tone--accent) {
+  --tone: var(--caution-500);
+}
+:host(.tone--info) {
+  --tone: var(--gerty-500);
+}
+:host(.tone--success) {
+  --tone: var(--he3-500);
+}
+.value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 32px;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--fg);
+  display: block;
+}
+.unit {
+  color: var(--tone);
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+  margin-top: 6px;
+  display: block;
+}
+.gauge {
+  height: 4px;
+  background: var(--space-500);
+  margin-top: 8px;
+  overflow: hidden;
+}
+.gauge__fill {
+  height: 100%;
+  width: var(--gauge, 0%);
+  background: var(--tone);
+}

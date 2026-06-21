@@ -1,0 +1,24 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--fg-faint);
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fg-faint);
+}
+.tag--live .dot {
+  background: var(--he3-500);
+}
+.tag--cached .dot {
+  background: var(--caution-500);
+}
+.tag--loading .dot {
+  background: var(--fg-faint);
+}

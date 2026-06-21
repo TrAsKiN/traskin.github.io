@@ -1,77 +1,158 @@
-<main class="container">
-  <div class="shadow rounded bg-secondary bg-opacity-25 px-3 py-2 mb-3">
-    <h1 class="display-1">
-      {{ profile.nickname }}
-      <small class="text-muted fs-1">&middot; {{ profile.role }}</small>
-    </h1>
-    <ul class="list-inline">
-      <li class="list-inline-item">Connaissance des langages</li>
-      @for (language of languages; track language) {
-        <li class="list-inline-item">
-          <span class="badge bg-secondary">{{ language }}</span>
-        </li>
-      }
-    </ul>
-    <p class="lead">
-      Curieux et passionné, je baigne dans le monde du développement web depuis
-      plus de 15 ans. Autodidacte de nature, j'ai construit mes compétences par
-      l'expérimentation, la pratique et la formation continue, validées par des
-      certifications et diplômes. Cette démarche m'a permis de maîtriser un
-      large éventail de technologies web, du front-end au back-end, en passant
-      par les bases de données. Mon portfolio témoigne de ma créativité et de
-      mon expertise à travers des projets variés et stimulants. Toujours à
-      l'affût des dernières innovations, je suis enthousiaste à l'idée de mettre
-      mes compétences au service de nouveaux défis et de contribuer à des
-      projets ambitieux.
-    </p>
-    <ul class="list-inline text-center">
-      @for (social of socials; track social) {
-        <li class="list-inline-item">
-          <a class="link-body-emphasis" href="{{ social.url }}" target="_blank">
-            <i class="bi bi-{{ social.icon }}"></i>
-          </a>
-        </li>
-      }
-    </ul>
-  </div>
-  <h2 class="display-6">Mes projets</h2>
-  <div class="row row-cols-1 row-cols-md-2 g-2 my-3">
-    @for (project of projects(); track project.id) {
-      @if (!project.archived) {
-        <div class="col">
-          <tg-project [project]="project" />
+<!-- Console rule -->
+<div class="tk-rule">
+  <span class="tk-rule__label">Console — Profil &amp; Projets</span>
+  <span class="tk-rule__line"></span>
+  <span class="tk-rule__right">ALL SYSTEMS NOMINAL</span>
+</div>
+
+<!-- Bento grid -->
+<div class="tk-grid">
+  <!-- Operator identity -->
+  <div class="tk-col-5" id="operator">
+    <tg-panel heading="Operator" dot="accent" meta="ID · TRASKIN">
+      <div class="identity">
+        <h1 class="identity__name">
+          {{ profile.nickname }}<span class="identity__dot">.</span>
+        </h1>
+        <div class="identity__role">{{ profile.role }}</div>
+        <p class="identity__bio">{{ bio }}</p>
+        <div class="identity__stack">
+          @for (tech of stack; track tech) {
+            <tg-tag>{{ tech }}</tg-tag>
+          }
         </div>
+        <div class="identity__whoami">
+          $ whoami → <span class="identity__user">simon.marchal</span> ·
+          callsign « TrAsKiN »
+        </div>
+        <div class="identity__socials">
+          <tg-social-links size="sm" />
+        </div>
+      </div>
+    </tg-panel>
+  </div>
+
+  <!-- Live terminal -->
+  <div class="tk-col-4">
+    <tg-terminal [height]="420" />
+  </div>
+
+  <!-- Telemetry -->
+  <div class="tk-col-3">
+    <tg-panel heading="Telemetry" dot="info">
+      <tg-live-tag meta [state]="github.state()" />
+      <div class="telemetry">
+        <tg-stat-readout
+          value="15"
+          unit="+"
+          label="années de code"
+          [gauge]="null"
+        />
+        <tg-stat-readout
+          [value]="reposCount()"
+          label="dépôts publics"
+          tone="info"
+          [gauge]="null"
+        />
+        <tg-stat-readout
+          [value]="'★ ' + starsCount()"
+          label="stars cumulées"
+          [gauge]="null"
+        />
+        <tg-stat-readout
+          [value]="langCount()"
+          label="langages"
+          tone="success"
+          [gauge]="null"
+        />
+      </div>
+    </tg-panel>
+  </div>
+
+  <!-- Language distribution -->
+  <div class="tk-col-5">
+    <tg-panel heading="Language Distribution" dot="accent">
+      <tg-live-tag meta [state]="github.state()" />
+      <tg-language-bar [languages]="languages()" />
+    </tg-panel>
+  </div>
+
+  <!-- Organisations -->
+  <div class="tk-col-7" id="orgs">
+    <tg-panel
+      heading="Organisations"
+      dot="success"
+      meta="02 · github"
+      [padded]="false"
+    >
+      <div class="orgs">
+        @for (org of orgs; track org.name; let last = $last) {
+          <tg-org-card
+            [code]="org.code"
+            [name]="org.name"
+            [description]="org.description"
+            [badge]="org.badge ?? ''"
+            [meta]="org.meta"
+            [status]="org.status"
+            [url]="org.url"
+            [flush]="!last"
+          />
+        }
+      </div>
+    </tg-panel>
+  </div>
+
+  <!-- Projects manifest -->
+  <div class="tk-col-12" id="manifest">
+    <tg-panel
+      heading="Projects Manifest"
+      dot="accent"
+      meta="sélection"
+      [padded]="false"
+    >
+      @for (project of activeProjects(); track project.id) {
+        <tg-project [project]="project" />
       }
+    </tg-panel>
+  </div>
+</div>
+
+<!-- Archives -->
+<div class="tk-rule section-rule" id="archives">
+  <span class="tk-rule__label">[ 02 ] Archives</span>
+  <span class="tk-rule__line"></span>
+  <span class="tk-rule__right">projets retirés</span>
+</div>
+<tg-panel [padded]="false">
+  @for (project of archivedProjects(); track project.id) {
+    <tg-project [project]="project" />
+  }
+</tg-panel>
+
+<!-- Open source -->
+<div class="tk-rule section-rule" id="open-source">
+  <span class="tk-rule__label">[ 03 ] Open source</span>
+  <span class="tk-rule__line"></span>
+  <span class="tk-rule__right">github · live</span>
+</div>
+@if (openRepos(); as repos) {
+  <div class="tk-repos">
+    @for (repo of repos; track repo.id) {
+      <tg-repository [repository]="repo" />
     }
   </div>
-  <h3 class="h5 mt-3" id="anchor-online">Archives</h3>
-  <div class="row row-cols-1 row-cols-md-3 g-2 my-3">
-    @for (project of projects(); track project.id) {
-      @if (project.archived) {
-        <div class="col">
-          <tg-project [project]="project" />
-        </div>
-      }
+} @else {
+  <p class="loading">$ sync github… chargement des dépôts publics</p>
+}
+
+@if (archivedRepos()?.length) {
+  <div class="tk-rule section-rule">
+    <span class="tk-rule__label">[ 03.1 ] Open source — archives</span>
+    <span class="tk-rule__line"></span>
+  </div>
+  <div class="tk-repos tk-repos--archived">
+    @for (repo of archivedRepos(); track repo.id) {
+      <tg-repository [repository]="repo" [archived]="true" />
     }
   </div>
-  <h3 class="h4 mt-5" id="anchor-open-source">Open source</h3>
-  <div class="row row-cols-1 row-cols-md-4 g-2 my-3" id="projects">
-    @for (repo of repositories(); track repo.id) {
-      @if (!repo.archived) {
-        <div class="col">
-          <tg-repository [repository]="repo" />
-        </div>
-      }
-    }
-  </div>
-  <h4 class="h5 mt-5" id="anchor-open-source-archived">Archives</h4>
-  <div class="row row-cols-2 row-cols-md-6 g-2 my-3" id="projects">
-    @for (repo of repositories(); track repo.id) {
-      @if (repo.archived) {
-        <div class="col">
-          <tg-repository [repository]="repo" [archived]="repo.archived" />
-        </div>
-      }
-    }
-  </div>
-</main>
+}

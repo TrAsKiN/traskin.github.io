@@ -1,0 +1,34 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-radius: var(--r-sm);
+  white-space: nowrap;
+}
+.tag--neutral {
+  color: var(--fg-muted);
+  border: 1px solid var(--border-strong);
+  background: transparent;
+}
+.tag--accent {
+  color: var(--caution-400);
+  border: 1px solid var(--caution-600);
+  background: var(--caution-glow);
+}
+.tag--info {
+  color: var(--gerty-400);
+  border: 1px solid var(--gerty-600);
+  background: var(--gerty-glow);
+}
+.tag--success {
+  color: var(--he3-400);
+  border: 1px solid var(--he3-600);
+  background: rgba(122, 184, 122, 0.12);
+}

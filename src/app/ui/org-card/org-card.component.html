@@ -1,0 +1,20 @@
+<a class="card card--flush" [href]="url()" target="_blank" rel="noreferrer">
+  <div class="card__top">
+    <span class="card__code">
+      @if (badge()) {
+        <img class="card__badge" [src]="badge()" alt="" />
+      }
+      {{ code() }}
+    </span>
+    <tg-status-pill [status]="status()" />
+  </div>
+  <h3 class="card__name">{{ name() }}</h3>
+  <p class="card__desc">{{ description() }}</p>
+  @if (meta().length) {
+    <div class="card__meta">
+      @for (m of meta(); track m) {
+        <span>{{ m }}</span>
+      }
+    </div>
+  }
+</a>

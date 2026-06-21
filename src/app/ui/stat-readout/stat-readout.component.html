@@ -1,0 +1,12 @@
+<b class="value"
+  >{{ value()
+  }}@if (unit()) {
+    <span class="unit">{{ unit() }}</span>
+  }</b
+>
+<span class="label">{{ label() }}</span>
+@if (gauge() !== null) {
+  <div class="gauge">
+    <div class="gauge__fill"></div>
+  </div>
+}

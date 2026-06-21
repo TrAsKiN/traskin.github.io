@@ -1,0 +1,30 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.pill--nominal,
+.pill--active {
+  color: var(--he3-500);
+}
+.pill--live,
+.pill--critical {
+  color: var(--caution-500);
+}
+.pill--critical {
+  color: var(--critical-500);
+}
+.pill--standby {
+  color: var(--gerty-500);
+}
+.pill--archived {
+  color: var(--fg-faint);
+}
+.pill--pulse {
+  animation: tk-pulse 2.4s ease-in-out infinite;
+}

@@ -1,0 +1,86 @@
+:host {
+  display: block;
+  height: 100%;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 22px;
+  text-decoration: none;
+  color: inherit;
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    background var(--dur-base) var(--ease-out);
+}
+.card:hover {
+  background: var(--bg-card);
+  border-color: var(--accent);
+}
+.card--flush {
+  border: none;
+  border-radius: 0;
+}
+.card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.card__code {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+.card__badge {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+.card__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin: 0;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.card:hover .card__name {
+  color: var(--accent);
+}
+.card__desc {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--fg-muted);
+  margin: 0;
+  flex: 1;
+}
+.card__meta {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--fg-faint);
+}
+
+@media (max-width: 680px) {
+  .card--flush {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}

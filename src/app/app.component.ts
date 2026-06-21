@@ -1,17 +1,26 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterOutlet } from '@angular/router';
 import { Profile } from './profile';
+import { TopBarComponent } from './ui/top-bar/top-bar.component';
+import { FooterStripComponent } from './ui/footer-strip/footer-strip.component';
 
 @Component({
   selector: 'tg-root',
   templateUrl: './app.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, TopBarComponent, FooterStripComponent],
 })
 export class AppComponent {
-  title = inject(Title);
-  profile = Profile;
+  private title = inject(Title);
+  protected profile = Profile;
+
+  protected nav = [
+    { label: 'Profil', href: '#operator' },
+    { label: 'Projets', href: '#manifest' },
+    { label: 'Organisations', href: '#orgs' },
+    { label: 'Open source', href: '#open-source' },
+  ];
 
   constructor() {
     this.title.setTitle(

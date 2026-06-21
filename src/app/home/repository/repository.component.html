@@ -1,42 +1,40 @@
-<div class="card h-100 bg-secondary bg-opacity-10">
-  <div class="card-body">
-    <h4 class="card-title" [class.h5]="repository().archived">
-      {{ repository().name }}
-    </h4>
-    @if (!repository().archived) {
-      <p class="card-text">{{ repository().description }}</p>
+<a
+  class="repo"
+  [class.repo--archived]="archived()"
+  [href]="repository().html_url"
+  target="_blank"
+  rel="noreferrer"
+>
+  <div class="repo__top">
+    <span class="repo__name">
+      <i class="bi bi-journal-code"></i>{{ repository().name }}
+    </span>
+    <span class="repo__stars">
+      <i
+        class="bi"
+        [class.bi-star-fill]="repository().stargazers_count"
+        [class.bi-star]="!repository().stargazers_count"
+      ></i>
+      {{ repository().stargazers_count ?? 0 }}
+    </span>
+  </div>
+
+  @if (!archived()) {
+    @if (repository().description) {
+      <p class="repo__desc">{{ repository().description }}</p>
+    } @else {
+      <div class="repo__spacer"></div>
     }
-  </div>
-  <div class="card-footer text-center d-flex gap-3 align-items-center">
-    <a
-      class="card-link btn btn-sm btn-outline-secondary stretched-link flex-shrink-1 flex-grow-1"
-      href="{{ repository().html_url }}"
-      target="_blank"
-    >
-      @if (!repository().archived) {
-        Voir les sources
-        <small><i class="bi bi-box-arrow-up-right"></i></small>
-      } @else {
-        <i class="bi bi-box-arrow-up-right"></i>
+    <div class="repo__foot">
+      @if (repository().language) {
+        <span class="repo__lang">
+          <span class="repo__dot"></span>
+          {{ repository().language }}
+        </span>
       }
-    </a>
-    <div>
-      @if (!repository().stargazers_count) {
-        <i class="bi bi-star"></i>
-      }
-      @if (repository().stargazers_count) {
-        <i class="bi bi-star-fill"></i>
-      }
-      {{ repository().stargazers_count }}
+      <span class="repo__forks">
+        <i class="bi bi-diagram-2"></i>{{ repository().forks_count ?? 0 }}
+      </span>
     </div>
-    <div>
-      @if (!repository().forks_count) {
-        <i class="bi bi-sign-intersection-y"></i>
-      }
-      @if (repository().forks_count) {
-        <i class="bi bi-sign-intersection-y-fill"></i>
-      }
-      {{ repository().forks_count }}
-    </div>
-  </div>
-</div>
+  }
+</a>
