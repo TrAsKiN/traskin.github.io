@@ -5,7 +5,7 @@ import { Project } from '../../project';
   selector: 'tg-project',
   imports: [],
   templateUrl: './project.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './project.component.scss',
 })
 export class ProjectComponent {

@@ -6,7 +6,7 @@ import { Profile } from './profile';
 @Component({
   selector: 'tg-root',
   templateUrl: './app.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterOutlet],
 })
 export class AppComponent {

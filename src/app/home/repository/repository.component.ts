@@ -4,7 +4,7 @@ import { MinimalRepository } from '../../repository';
 @Component({
   selector: 'tg-repository',
   imports: [],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './repository.component.html',
 })
 export class RepositoryComponent {

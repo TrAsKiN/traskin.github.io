@@ -13,7 +13,7 @@ import { RepositoryComponent } from './repository/repository.component';
 @Component({
   selector: 'tg-home',
   templateUrl: './home.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ProjectComponent, RepositoryComponent],
 })
 export class HomeComponent {
