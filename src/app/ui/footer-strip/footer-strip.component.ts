@@ -5,6 +5,7 @@ import {
   OnDestroy,
   signal,
 } from '@angular/core';
+import { BUILD_HASH } from '../../build-info';
 import { Profile } from '../../profile';
 import { SocialLinksComponent } from '../social-links/social-links.component';
 
@@ -12,7 +13,7 @@ const z = (n: number) => String(n).padStart(2, '0');
 
 /**
  * Mono status readout + copyright/social row. The SARANG clock ticks live in
- * UTC; the build hash / sector are decorative signage.
+ * UTC; the build hash is the real short git SHA (see scripts/gen-build-info.mjs).
  */
 @Component({
   selector: 'tg-footer-strip',
@@ -22,7 +23,7 @@ const z = (n: number) => String(n).padStart(2, '0');
   styleUrl: './footer-strip.component.scss',
 })
 export class FooterStripComponent implements OnDestroy {
-  protected readonly build = 'a4f9c2e';
+  protected readonly build = BUILD_HASH;
   protected readonly copyright = `© 2026 · ${Profile.lastName} « ${Profile.nickname} » ${Profile.firstName.toUpperCase()}`;
   protected readonly githubHandle = `github.com/${Profile.nickname}`;
   protected clock = signal('--:--:-- UTC');
