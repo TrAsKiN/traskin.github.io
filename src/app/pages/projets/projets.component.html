@@ -1,0 +1,60 @@
+<div class="tk-rule">
+  <span class="tk-rule__label">Projets — Manifest</span>
+  <span class="tk-rule__line"></span>
+  <tg-live-tag [state]="github.state()" />
+</div>
+
+<div class="sections">
+  <!-- Active projects as dossiers -->
+  <section>
+    <tg-section-marker [index]="1" heading="Projets actifs" readout="dossiers" />
+    <div class="dossiers">
+      @for (project of activeProjects; track project.id; let i = $index) {
+        <tg-dossier [project]="project" [index]="i + 1" />
+      }
+    </div>
+  </section>
+
+  <!-- Archives as manifest rows -->
+  <section>
+    <tg-section-marker [index]="2" heading="Archives" readout="hors service" />
+    <tg-panel [padded]="false">
+      @for (project of archivedProjects; track project.id) {
+        <tg-project [project]="project" />
+      }
+    </tg-panel>
+  </section>
+
+  <!-- Open source, live + filtered -->
+  <section>
+    <tg-section-marker [index]="3" heading="Open source" readout="github" />
+    <tg-panel heading="Open Source" dot="accent" [padded]="false">
+      <tg-live-tag meta [state]="github.state()" />
+      <div class="filters">
+        @for (category of categories; track category) {
+          <button
+            type="button"
+            class="filter"
+            [class.filter--active]="filter() === category"
+            (click)="setFilter(category)"
+          >
+            {{ category }}
+          </button>
+        }
+      </div>
+      <div class="repos">
+        @for (repo of openSource(); track repo.id) {
+          <tg-repository [repository]="repo" />
+        } @empty {
+          <p class="empty">
+            // {{
+              github.state() === 'loading'
+                ? 'synchronisation…'
+                : 'aucun dépôt dans cette catégorie'
+            }}
+          </p>
+        }
+      </div>
+    </tg-panel>
+  </section>
+</div>

@@ -1,0 +1,30 @@
+<tg-panel [heading]="heading()" [dot]="dot()" [meta]="project().meta ?? ''" [padded]="false">
+  @if (project().image) {
+    <div class="capture" [class.capture--archived]="project().status === 'archived'">
+      <img [src]="'assets/' + project().image" [alt]="project().name" />
+    </div>
+  }
+  <div class="body">
+    <div class="body__head">
+      <h3 class="body__name">{{ project().name }}</h3>
+      <tg-status-pill [status]="project().status ?? 'active'" />
+    </div>
+    <p class="body__desc" [innerHTML]="project().description"></p>
+    <div class="body__tags">
+      @for (tech of project().technologies; track tech) {
+        <tg-tag>{{ tech }}</tg-tag>
+      }
+    </div>
+    @if (hasLink()) {
+      <div class="body__action">
+        <tg-button
+          [href]="project().url!"
+          size="sm"
+          variant="secondary"
+          icon="arrow-up-right"
+          >Visiter</tg-button
+        >
+      </div>
+    }
+  </div>
+</tg-panel>

@@ -1,0 +1,9 @@
+<div class="marker">
+  @if (badge()) {
+    <span class="marker__index">{{ badge() }}</span>
+  }
+  <h2 class="marker__title">{{ heading() }}</h2>
+  @if (readout()) {
+    <span class="marker__readout">{{ readout() }}</span>
+  }
+</div>

@@ -1,25 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-
-interface SocialLink {
-  icon: string;
-  url: string;
-  label: string;
-}
-
-const DEFAULTS: SocialLink[] = [
-  { icon: 'github', url: 'https://github.com/TrAsKiN', label: 'GitHub' },
-  { icon: 'twitch', url: 'https://www.twitch.tv/traskin', label: 'Twitch' },
-  {
-    icon: 'linkedin',
-    url: 'https://www.linkedin.com/in/marchal-simon/',
-    label: 'LinkedIn',
-  },
-  {
-    icon: 'twitter-x',
-    url: 'https://twitter.com/notTrAsKiN',
-    label: 'X / Twitter',
-  },
-];
+import { Social, SOCIALS } from '../../portfolio.data';
 
 /** Row of square social icon buttons (IconButton style). */
 @Component({
@@ -29,6 +9,6 @@ const DEFAULTS: SocialLink[] = [
   styleUrl: './social-links.component.scss',
 })
 export class SocialLinksComponent {
-  public links = input<SocialLink[]>(DEFAULTS);
+  public links = input<Social[]>(SOCIALS);
   public size = input<'sm' | 'md'>('md');
 }

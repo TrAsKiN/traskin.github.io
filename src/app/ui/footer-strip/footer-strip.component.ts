@@ -5,6 +5,7 @@ import {
   OnDestroy,
   signal,
 } from '@angular/core';
+import { Profile } from '../../profile';
 import { SocialLinksComponent } from '../social-links/social-links.component';
 
 const z = (n: number) => String(n).padStart(2, '0');
@@ -22,7 +23,8 @@ const z = (n: number) => String(n).padStart(2, '0');
 })
 export class FooterStripComponent implements OnDestroy {
   protected readonly build = 'a4f9c2e';
-  protected readonly copyright = '© 2026 · MARCHAL « TrAsKiN » SIMON';
+  protected readonly copyright = `© 2026 · ${Profile.lastName} « ${Profile.nickname} » ${Profile.firstName.toUpperCase()}`;
+  protected readonly githubHandle = `github.com/${Profile.nickname}`;
   protected clock = signal('--:--:-- UTC');
   private timer?: ReturnType<typeof setInterval>;
 

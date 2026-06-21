@@ -15,16 +15,12 @@
           {{ profile.nickname }}<span class="identity__dot">.</span>
         </h1>
         <div class="identity__role">{{ profile.role }}</div>
-        <p class="identity__bio">{{ bio }}</p>
         <div class="identity__stack">
           @for (tech of stack; track tech) {
             <tg-tag>{{ tech }}</tg-tag>
           }
         </div>
-        <div class="identity__whoami">
-          $ whoami → <span class="identity__user">simon.marchal</span> ·
-          callsign « TrAsKiN »
-        </div>
+        <p class="identity__bio">{{ bio }}</p>
         <div class="identity__socials">
           <tg-social-links size="sm" />
         </div>
@@ -86,12 +82,12 @@
       [padded]="false"
     >
       <div class="orgs">
-        @for (org of orgs; track org.name; let last = $last) {
+        @for (org of orgs; track org.login; let last = $last) {
           <tg-org-card
             [code]="org.code"
             [name]="org.name"
             [description]="org.description"
-            [badge]="org.badge ?? ''"
+            [badge]="orgBadge(org)"
             [meta]="org.meta"
             [status]="org.status"
             [url]="org.url"
@@ -110,7 +106,7 @@
       meta="sélection"
       [padded]="false"
     >
-      @for (project of activeProjects(); track project.id) {
+      @for (project of activeProjects; track project.id) {
         <tg-project [project]="project" />
       }
     </tg-panel>
@@ -145,7 +141,7 @@
   <p class="loading">$ sync github… chargement des dépôts publics</p>
 }
 
-@if (archivedRepos()?.length) {
+@if (archivedRepos().length) {
   <div class="tk-rule section-rule">
     <span class="tk-rule__label">[ 03.1 ] Open source — archives</span>
     <span class="tk-rule__line"></span>

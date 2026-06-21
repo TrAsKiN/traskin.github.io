@@ -1,4 +1,22 @@
 /**
+ * Trimmed repository shape the UI actually consumes (normalised from the GitHub
+ * REST `MinimalRepository`). `owner` is the login string, not the full user.
+ */
+export interface RepoView {
+  id: number;
+  name: string;
+  description: string | null;
+  language: string | null;
+  stargazers_count: number;
+  forks_count: number;
+  html_url: string;
+  /** Owner login (user or org). */
+  owner: string;
+  archived: boolean;
+  fork: boolean;
+}
+
+/**
  * Minimal Repository
  */
 export interface MinimalRepository {

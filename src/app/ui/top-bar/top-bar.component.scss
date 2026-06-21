@@ -15,6 +15,13 @@
   gap: 16px;
   height: 56px;
 }
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  color: inherit;
+}
 .mark {
   width: 32px;
   height: 32px;
@@ -63,6 +70,9 @@
 }
 .nav__link:hover {
   color: var(--fg);
+}
+.nav__link--active {
+  color: var(--accent);
 }
 .status {
   font-family: var(--font-mono);

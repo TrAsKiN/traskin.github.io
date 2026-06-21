@@ -4,7 +4,7 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { MinimalRepository } from '../../repository';
+import { RepoView } from '../../repository';
 import { langColor } from '../../ui/lang-palette';
 
 /**
@@ -23,7 +23,7 @@ import { langColor } from '../../ui/lang-palette';
   },
 })
 export class RepositoryComponent {
-  public repository = input.required<MinimalRepository>();
+  public repository = input.required<RepoView>();
   public archived = input<boolean>(false);
   protected langDot = computed(() => langColor(this.repository().language));
 }

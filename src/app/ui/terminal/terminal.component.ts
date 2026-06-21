@@ -9,6 +9,14 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { Profile } from '../../profile';
+import { ORGS } from '../../portfolio.data';
+
+/** Default org list for the terminal, derived from the shared org data. */
+const DEFAULT_ORGS: OrgRef[] = ORGS.map((org) => ({
+  login: org.login,
+  description: org.meta[0],
+}));
 
 /** Where the data came from — drives the header dot/label. */
 type LoadState = 'connecting' | 'live' | 'cached';
@@ -92,8 +100,8 @@ const PAUSE_BEFORE_REPLAY_MS = 4600;
 
 /** Figures shown when the public API is unreachable or rate-limited. */
 const FALLBACK_SNAPSHOT: Omit<ProfileSnapshot, 'orgs'> = {
-  displayName: 'Simon Marchal',
-  login: 'TrAsKiN',
+  displayName: Profile.fullName,
+  login: Profile.nickname,
   publicRepos: '30+',
   followers: '—',
   following: '—',
@@ -154,11 +162,8 @@ interface GhEvent {
   },
 })
 export class TerminalComponent implements OnDestroy {
-  public user = input<string>('TrAsKiN');
-  public orgs = input<OrgRef[]>([
-    { login: 'lunar-industries', description: 'infra · web' },
-    { login: 'lsparadise', description: 'fivem · gaming' },
-  ]);
+  public user = input<string>(Profile.nickname);
+  public orgs = input<OrgRef[]>(DEFAULT_ORGS);
   public height = input<number>(360);
 
   protected screen = viewChild.required<ElementRef<HTMLDivElement>>('screen');
@@ -340,7 +345,7 @@ export class TerminalComponent implements OnDestroy {
     output([
       seg(snapshot.login.toLowerCase(), 'prompt'),
       seg(' — ', 'faint'),
-      seg(`${snapshot.displayName} · « TrAsKiN »`, 'muted'),
+      seg(`${snapshot.displayName} · « ${Profile.nickname} »`, 'muted'),
     ]);
 
     command('gh org list');

@@ -1,13 +1,21 @@
 <div class="bar">
   <div class="bar__inner">
-    <span class="mark">{{ mark() }}</span>
-    <b class="brand">{{ brand() }}</b>
+    <a class="brand-link" routerLink="/">
+      <span class="mark">{{ mark() }}</span>
+      <b class="brand">{{ brand() }}</b>
+    </a>
     @if (tagline()) {
       <span class="tagline">{{ tagline() }}</span>
     }
     <nav class="nav">
       @for (item of nav(); track item.label) {
-        <a class="nav__link" [href]="item.href">{{ item.label }}</a>
+        <a
+          class="nav__link"
+          [routerLink]="item.link"
+          routerLinkActive="nav__link--active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          >{{ item.label }}</a
+        >
       }
     </nav>
     @if (status()) {

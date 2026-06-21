@@ -1,0 +1,98 @@
+.quarters {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+.quarter {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.quarter tg-section-marker {
+  margin-bottom: 0;
+}
+
+/* ---- Org identity header --------------------------------------------------- */
+.org {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.org__badge,
+.org__monogram {
+  width: 64px;
+  height: 64px;
+  flex: none;
+}
+.org__badge {
+  border-radius: 50%;
+  border: 1px solid var(--border);
+}
+.org__monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 24px;
+}
+.org__main {
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.org__code {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+.org__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 34px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.org__desc {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--fg-muted);
+  margin: 0;
+}
+.org__action {
+  margin-top: 4px;
+}
+.org__stats {
+  display: flex;
+  gap: 26px;
+  flex: none;
+  padding-top: 4px;
+}
+
+/* ---- Repo grid ------------------------------------------------------------- */
+.repos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(258px, 1fr));
+  gap: 12px;
+}
+.empty {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--fg-faint);
+  padding: 8px 0;
+}
+
+@media (max-width: 680px) {
+  .org__stats {
+    padding-top: 12px;
+  }
+}

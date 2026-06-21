@@ -16,10 +16,10 @@ export class AppComponent {
   protected profile = Profile;
 
   protected nav = [
-    { label: 'Profil', href: '#operator' },
-    { label: 'Projets', href: '#manifest' },
-    { label: 'Organisations', href: '#orgs' },
-    { label: 'Open source', href: '#open-source' },
+    { label: 'Console', link: '/' },
+    { label: 'Projets', link: '/projets' },
+    { label: 'Organisations', link: '/organisations' },
+    { label: 'Transmission', link: '/transmission' },
   ];
 
   constructor() {

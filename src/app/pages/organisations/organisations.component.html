@@ -1,0 +1,78 @@
+<div class="tk-rule">
+  <span class="tk-rule__label">Organisations — GitHub</span>
+  <span class="tk-rule__line"></span>
+  <tg-live-tag [state]="github.state()" />
+</div>
+
+<div class="quarters">
+  @for (block of blocks(); track block.org.login; let i = $index) {
+    <section class="quarter">
+      <tg-section-marker
+        [index]="i + 1"
+        [heading]="block.org.name"
+        readout="github"
+      />
+
+      <tg-panel
+        heading="Identité"
+        [dot]="block.dot"
+        [meta]="block.org.meta.join(' · ')"
+      >
+        <div class="org">
+          <img class="org__badge" [src]="block.avatar" [alt]="block.org.name" />
+
+          <div class="org__main">
+            <span class="org__code">{{ block.org.code }}</span>
+            <h2 class="org__name">{{ block.org.name }}</h2>
+            <p class="org__desc">{{ block.org.description }}</p>
+            <div class="org__action">
+              <tg-button
+                [href]="block.org.url"
+                size="sm"
+                variant="secondary"
+                icon="github"
+                iconPosition="leading"
+              >
+                github.com/{{ block.org.login }}
+              </tg-button>
+            </div>
+          </div>
+          <div class="org__stats">
+            <tg-stat-readout
+              [value]="block.repoCount"
+              label="dépôts"
+              tone="accent"
+            />
+            <tg-stat-readout
+              [value]="'★ ' + block.stars"
+              label="stars"
+              tone="info"
+            />
+            <tg-stat-readout
+              [value]="block.languages"
+              label="langages"
+              tone="success"
+            />
+          </div>
+        </div>
+      </tg-panel>
+
+      @if (block.repos.length) {
+        <div class="repos">
+          @for (repo of block.repos; track repo.id) {
+            <tg-repository [repository]="repo" />
+          }
+        </div>
+      } @else {
+        <p class="empty">
+          //
+          {{
+            github.state() === "loading"
+              ? "synchronisation…"
+              : "aucun dépôt public listé pour le moment"
+          }}
+        </p>
+      }
+    </section>
+  }
+</div>

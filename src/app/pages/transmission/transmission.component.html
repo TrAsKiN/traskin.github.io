@@ -1,0 +1,54 @@
+<div class="tk-rule">
+  <span class="tk-rule__label">Transmission — Contact</span>
+  <span class="tk-rule__line"></span>
+  <span class="tk-rule__right">SECTOR 6 · SARANG</span>
+</div>
+
+<div class="layout">
+  <!-- Station identity -->
+  <tg-panel heading="Station" dot="accent" meta="ID · TRASKIN">
+    <div class="station">
+      <h1 class="station__name">
+        {{ profile.nickname }}<span class="station__dot">.</span>
+      </h1>
+      <div class="station__role">
+        {{ profile.fullName }} · {{ profile.role }}
+      </div>
+      <p class="station__intro">
+        Pour échanger autour du développement web, de l'open source ou du
+        gaming — voici les canaux ouverts.
+      </p>
+      <div class="station__stack">
+        @for (tech of stack; track tech) {
+          <tg-tag>{{ tech }}</tg-tag>
+        }
+      </div>
+      <div class="station__readout">
+        <span class="item"><em>STATUT</em><b class="ok">● NOMINAL</b></span>
+        <span class="sep">·</span>
+        <span class="item"><em>FUSEAU</em><b class="info">Europe/Paris</b></span>
+        <span class="sep">·</span>
+        <span class="item"><em>SARANG</em><b class="accent">{{ clock() }}</b></span>
+      </div>
+    </div>
+  </tg-panel>
+
+  <!-- Open channels -->
+  <tg-panel heading="Canaux" dot="info" meta="select → ouvrir">
+    <div class="channels">
+      @for (channel of channels; track channel.icon) {
+        <a
+          class="channel"
+          [href]="channel.url"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <span class="channel__icon"><i class="bi bi-{{ channel.icon }}"></i></span>
+          <span class="channel__label">{{ channel.label }}</span>
+          <span class="channel__value">{{ channel.display }}</span>
+          <span class="channel__go" aria-hidden="true">↗</span>
+        </a>
+      }
+    </div>
+  </tg-panel>
+</div>
