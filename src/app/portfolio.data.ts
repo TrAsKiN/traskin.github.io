@@ -61,27 +61,57 @@ export const ACTIVE_PROJECTS: Project[] = [
     id: 'lsparadise',
     name: 'Los Santos Paradise',
     image: 'lsparadise.png',
-    technologies: ['Symfony', 'Lua', 'Docker', 'TypeScript'],
+    technologies: ['TypeScript', 'Lua', 'Angular', 'AdonisJS', 'Docker'],
     meta: 'FiveM',
     status: 'active',
     description:
-      '<strong>Los Santos Paradise</strong> est un serveur modifié par mes ' +
-      'soins pour le jeu GTA V utilisant FiveM. Le code est écrit en Lua et ' +
-      'certaines interfaces en jeu utilisent du JavaScript.',
+      '<strong>Los Santos Paradise</strong> est un serveur de jeu de rôle ' +
+      'francophone pour GTA V, modifié par mes soins et utilisant FiveM. Une ' +
+      'nouvelle version du serveur, écrite en TypeScript et reliée à une API ' +
+      'AdonisJS, est en préparation.',
     url: 'https://lsparadise.fr/',
   },
   {
     id: 'nikke-tools',
     name: 'Nikke Tools',
     image: 'nikke-tools.png',
-    technologies: ['Angular', 'Material'],
+    technologies: ['Angular', 'Material', 'NgRx Signals'],
     meta: 'Web app',
     status: 'active',
     description:
-      '<strong>Nikke Tools</strong> est un projet de site web pour le jeu ' +
-      'mobile Nikke. Il permet de suivre ses personnages pour les optimiser au ' +
-      'mieux.',
+      '<strong>Nikke Tools</strong> est une application web pour le jeu ' +
+      "mobile Nikke. Elle permet d'importer son compte, de suivre la " +
+      'progression de ses personnages et de leur équipement, et de composer ' +
+      'ses escouades.',
     url: 'https://nikke.traskin.net/fr/',
+  },
+  {
+    id: 'quand-aerer',
+    name: 'Quand Aérer',
+    image: 'quand-aerer.png',
+    technologies: ['Angular', 'Tailwind CSS', 'AdonisJS', 'PostgreSQL'],
+    meta: 'Web app',
+    status: 'active',
+    description:
+      '<strong>Quand Aérer</strong> indique quand ouvrir et quand fermer ses ' +
+      'fenêtres pour rafraîchir son logement pendant une vague de chaleur. Le ' +
+      'calcul combine les prévisions météo locales et un modèle thermique du ' +
+      'logement.',
+    url: 'https://quand-aerer.fr/',
+  },
+  {
+    id: 'gerty',
+    name: 'Gerty',
+    image: 'gerty.png',
+    technologies: ['AdonisJS', 'React', 'Inertia.js', 'Redis', 'Docker'],
+    meta: 'Infra',
+    status: 'active',
+    description:
+      '<strong>Gerty</strong> est un assistant de gestion de serveurs pour ' +
+      'une infrastructure OVHcloud. Il surveille les machines, montre les ' +
+      'liens entre les services et signale en priorité ce qui demande une ' +
+      'intervention.',
+    url: 'https://gerty.lunar-industries.org/',
   },
 ];
 

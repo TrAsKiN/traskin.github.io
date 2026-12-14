@@ -12,15 +12,17 @@ export interface LanguageShare {
 
 /** Cached repos shown when the public API is unreachable / rate-limited. */
 const FALLBACK_REPOS: RepoView[] = [
-  { id: 1, name: 'hud', description: 'A car dashboard for FiveM', language: 'TypeScript', stargazers_count: 14, forks_count: 5, html_url: 'https://github.com/TrAsKiN/hud', owner: 'TrAsKiN', archived: false, fork: false },
-  { id: 2, name: 'fxserver', description: 'FXServer for FiveM and RedM with Docker', language: 'Shell', stargazers_count: 9, forks_count: 6, html_url: 'https://github.com/TrAsKiN/fxserver', owner: 'TrAsKiN', archived: false, fork: false },
-  { id: 3, name: 'twitch-tools-js', description: 'Twitch tools for events and chat', language: 'TypeScript', stargazers_count: 7, forks_count: 1, html_url: 'https://github.com/TrAsKiN/twitch-tools-js', owner: 'TrAsKiN', archived: false, fork: false },
-  { id: 4, name: 'symfony-react-ts', description: 'Symfony + React + TypeScript on PostgreSQL & Docker', language: 'PHP', stargazers_count: 8, forks_count: 3, html_url: 'https://github.com/TrAsKiN/symfony-react-ts', owner: 'TrAsKiN', archived: false, fork: false },
-  { id: 5, name: 'traskin-stream-alerts', description: 'Twitch alerts display system for OBS Studio', language: 'JavaScript', stargazers_count: 4, forks_count: 0, html_url: 'https://github.com/TrAsKiN/traskin-stream-alerts', owner: 'TrAsKiN', archived: false, fork: false },
-  { id: 6, name: 'vehicles', description: 'Customizable vehicle management for FiveM', language: 'Lua', stargazers_count: 11, forks_count: 4, html_url: 'https://github.com/lsparadise/vehicles', owner: 'lsparadise', archived: false, fork: false },
-  { id: 7, name: 'RageUI', description: 'A NativeUI-inspired menu library for FiveM', language: 'Lua', stargazers_count: 9, forks_count: 3, html_url: 'https://github.com/lsparadise/RageUI', owner: 'lsparadise', archived: false, fork: false },
-  { id: 8, name: 'progress', description: 'A native progress bar for FiveM', language: 'TypeScript', stargazers_count: 6, forks_count: 2, html_url: 'https://github.com/lsparadise/progress', owner: 'lsparadise', archived: false, fork: false },
-  { id: 9, name: 'website', description: 'Lunar Industries website & design system', language: 'TypeScript', stargazers_count: 3, forks_count: 0, html_url: 'https://github.com/lunar-industries/website', owner: 'lunar-industries', archived: false, fork: false },
+  { id: 294690722, name: 'owl-buvette', description: 'A multiple player for the OWL viewing parties by Féfé', language: 'TypeScript', stargazers_count: 8, forks_count: 3, html_url: 'https://github.com/TrAsKiN/owl-buvette', owner: 'TrAsKiN', archived: false, fork: false },
+  { id: 234370348, name: 'traskin-stream-alerts', description: 'My Twitch Alerts Display System for OBS Studio', language: 'JavaScript', stargazers_count: 6, forks_count: 0, html_url: 'https://github.com/TrAsKiN/traskin-stream-alerts', owner: 'TrAsKiN', archived: true, fork: false },
+  { id: 420108379, name: 'vehicles', description: 'Customizable vehicle management for FiveM', language: 'Lua', stargazers_count: 4, forks_count: 2, html_url: 'https://github.com/TrAsKiN/vehicles', owner: 'TrAsKiN', archived: false, fork: false },
+  { id: 433016917, name: 'fxserver', description: 'FXServer for FiveM and RedM with Docker', language: 'Dockerfile', stargazers_count: 1, forks_count: 5, html_url: 'https://github.com/TrAsKiN/fxserver', owner: 'TrAsKiN', archived: false, fork: false },
+  { id: 435259442, name: 'hud', description: 'A car dashboard for FiveM', language: 'JavaScript', stargazers_count: 1, forks_count: 3, html_url: 'https://github.com/TrAsKiN/hud', owner: 'TrAsKiN', archived: false, fork: false },
+  { id: 435450637, name: 'progress', description: 'A native progress bar for FiveM', language: 'Lua', stargazers_count: 1, forks_count: 1, html_url: 'https://github.com/TrAsKiN/progress', owner: 'TrAsKiN', archived: false, fork: false },
+  { id: 597456838, name: 'twitch-tools-js', description: 'A Twitch tools for events and chat', language: 'TypeScript', stargazers_count: 0, forks_count: 1, html_url: 'https://github.com/TrAsKiN/twitch-tools-js', owner: 'TrAsKiN', archived: true, fork: false },
+  { id: 445857324, name: 'oxmysql', description: 'MySQL resource for FX Server', language: 'TypeScript', stargazers_count: 0, forks_count: 0, html_url: 'https://github.com/lsparadise/oxmysql', owner: 'lsparadise', archived: false, fork: true },
+  { id: 449709563, name: 'vPrompt', description: '3D Interactive Prompts for FiveM', language: 'Lua', stargazers_count: 0, forks_count: 0, html_url: 'https://github.com/lsparadise/vPrompt', owner: 'lsparadise', archived: false, fork: true },
+  { id: 1400654756, name: 'bidule-store', description: null, language: 'TypeScript', stargazers_count: 0, forks_count: 0, html_url: 'https://github.com/lunar-industries/bidule-store', owner: 'lunar-industries', archived: false, fork: false },
+  { id: 1240793590, name: 'website', description: null, language: 'HTML', stargazers_count: 0, forks_count: 0, html_url: 'https://github.com/lunar-industries/website', owner: 'lunar-industries', archived: false, fork: false },
 ];
 
 /** Normalise a GitHub REST repository to the trimmed UI shape. */

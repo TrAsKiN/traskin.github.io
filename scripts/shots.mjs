@@ -13,10 +13,33 @@ import { dirname, join } from 'node:path';
 const ASSETS = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'assets');
 
 // Source unique : nom de fichier = champ `image` de portfolio.data.ts.
+// `prepare` (facultatif) : actions à faire dans la page avant la capture.
 const SHOTS = [
   { file: 'lsparadise.png', url: 'https://lsparadise.fr/' },
   { file: 'nikke-tools.png', url: 'https://nikke.traskin.net/fr/' },
-  { file: 'owl-buvette.png', url: 'https://traskin.github.io/owl-buvette/' },
+  {
+    file: 'quand-aerer.png',
+    url: 'https://quand-aerer.fr/',
+    // Sans adresse, la page est vide : on choisit l'adresse d'exemple du champ.
+    prepare: async (page) => {
+      await page
+        .locator('#address')
+        .pressSequentially('12 rue Nationale, Lille', { delay: 80 });
+      await page.locator('app-address-field button').first().click();
+    },
+  },
+  { file: 'gerty.png', url: 'https://gerty.lunar-industries.org/' },
+  {
+    file: 'owl-buvette.png',
+    url: 'https://traskin.github.io/owl-buvette/',
+    // Le bandeau de cookies du chat Twitch masque une partie de la page.
+    prepare: async (page) => {
+      await page
+        .frameLocator('iframe[src*="twitch.tv/embed"]')
+        .getByRole('button', { name: 'Reject' })
+        .click();
+    },
+  },
   // tech-watch : plus en ligne, screenshot manuel.
 ];
 
@@ -42,13 +65,17 @@ const ctx = await browser.newContext({
   deviceScaleFactor: SCALE,
 });
 
-for (const { file, url } of targets) {
+for (const { file, url, prepare } of targets) {
   const page = await ctx.newPage();
   try {
     // 'load' (pas 'networkidle') : fiable même sur sites à connexions
     // persistantes (websocket, analytics) qui ne deviennent jamais idle.
     await page.goto(url, { waitUntil: 'load', timeout: 30_000 });
     await page.waitForTimeout(2500); // laisse fonts/images/anims se poser
+    if (prepare) {
+      await prepare(page);
+      await page.waitForTimeout(4000); // laisse le résultat s'afficher
+    }
     const out = join(ASSETS, file);
     await page.screenshot({ path: out, clip: { x: 0, y: 0, ...VIEWPORT } });
     console.log(`✓ ${file}  <-  ${url}`);
